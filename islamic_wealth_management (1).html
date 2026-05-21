@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengelolaan dan Pemanfaatan Harta - Islamic Wealth Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #1a5f3c;
+            --dark-green: #0d3b25;
+            --light-green: #2d8a5e;
+            --gold: #c9a227;
+            --light-gold: #e8d5a3;
+            --cream: #f5f0e6;
+            --dark-cream: #e8e0d0;
+            --text-dark: #2c2416;
+            --text-light: #5a4a3a;
+            --white: #ffffff;
+            --shadow: rgba(26, 95, 60, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-green);
+            border-radius: 5px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 95, 60, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--light-gold);
+        }
+
+        .mobile-menu {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark-green) 0%, var(--primary-green) 50%, var(--light-green) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 L100 50 L50 100 L0 50 Z' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='1'/%3E%3C/svg%3E");
+            background-size: 60px 60px;
+            animation: patternMove 20s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 60px 60px; }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--white);
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(201, 162, 39, 0.2);
+            border: 1px solid var(--gold);
+            color: var(--light-gold);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--light-gold);
+            margin-bottom: 1.5rem;
+            direction: rtl;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark-green);
+        }
+
+        .btn-primary:hover {
+            background: var(--light-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 162, 39, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .section {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .section-header .divider {
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            margin: 0 auto 1rem;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--dark-cream);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .accordion-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            background: var(--white);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 3px 15px var(--shadow);
+            border: 1px solid var(--dark-cream);
+        }
+
+        .accordion-header {
+            padding: 1.5rem 2rem;
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        .accordion-header:hover {
+            background: var(--cream);
+        }
+
+        .accordion-header i {
+            transition: transform 0.3s;
+            color: var(--gold);
+        }
+
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 2rem;
+        }
+
+        .accordion-item.active .accordion-body {
+            max-height: 2000px;
+            padding: 0 2rem 2rem;
+        }
+
+        .accordion-body p, .accordion-body li {
+            color: var(--text-light);
+            margin-bottom: 0.8rem;
+        }
+
+        .accordion-body ul {
+            padding-left: 1.5rem;
+        }
+
+        .verse-box {
+            background: linear-gradient(135deg, var(--cream), var(--dark-cream));
+            border-right: 4px solid var(--gold);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            font-family: 'Amiri', serif;
+        }
+
+        .verse-box .arabic-text {
+            font-size: 1.4rem;
+            color: var(--primary-green);
+            direction: rtl;
+            text-align: right;
+            margin-bottom: 0.5rem;
+        }
+
+        .verse-box .translation {
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .tabs-container {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        .tabs-header {
+            display: flex;
+            background: var(--primary-green);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs-header::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1.2rem 1.5rem;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.7);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--white);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .tab-btn.active::after {
+            width: 60%;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 3rem;
+            animation: fadeIn 0.4s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: var(--gold);
+            top: 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 3px var(--gold);
+            z-index: 2;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow);
+            max-width: 400px;
+            margin: 0 2rem;
+            border: 1px solid var(--dark-cream);
+        }
+
+        .timeline-content h4 {
+            font-family: 'Amiri', serif;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            padding: 5rem 5%;
+            color: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .quiz-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            padding: 1rem 1.5rem;
+            background: var(--cream);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--gold);
+            background: var(--dark-cream);
+        }
+
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .quiz-option.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .footer {
+            background: var(--dark-green);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer h3 {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--light-gold);
+        }
+
+        .footer .arabic-footer {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            direction: rtl;
+            margin-bottom: 1rem;
+            color: var(--light-gold);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 20px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 3rem;
+            position: relative;
+            animation: modalIn 0.3s;
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--cream);
+        }
+
+        .modal h3 {
+            font-family: 'Amiri', serif;
+            color: var(--primary-green);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero .arabic {
+                font-size: 1.4rem;
+            }
+            .section {
+                padding: 4rem 5%;
+            }
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+            .timeline-dot {
+                left: 20px;
+                transform: none;
+            }
+            .tabs-header {
+                flex-wrap: wrap;
+            }
+            .tab-btn {
+                flex: 1 1 50%;
+                font-size: 0.85rem;
+                padding: 1rem;
+            }
+            .tab-content {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            z-index: 1001;
+            background: transparent;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gold);
+            width: 0%;
+            transition: width 0.1s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-mosque"></i>
+            <span>Islamic Wealth</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#materi">Materi</a></li>
+            <li><a href="#akad">Akad</a></li>
+            <li><a href="#ekonomi">Ekonomi Modern</a></li>
+            <li><a href="#kuis">Kuis</a></li>
+        </ul>
+        <div class="mobile-menu" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <section class="hero" id="beranda">
+        <div class="hero-content">
+            <div class="hero-badge">Bab 10</div>
+            <h1>Pengelolaan dan Pemanfaatan Harta</h1>
+            <div class="arabic">يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا تَدَايَنتُم بِدَيْنٍ إِلَىٰ أَجَلٍ مُّسَمًّى فَاكْتُبُوهُ</div>
+            <p>Memahami prinsip-prinsip Islam dalam mengelola harta, hak kepemilikan, etika membelanjakan harta, serta transaksi ekonomi modern sesuai syariah.</p>
+            <div class="hero-buttons">
+                <a href="#materi" class="btn btn-primary">
+                    <i class="fas fa-book-open"></i>
+                    Mulai Belajar
+                </a>
+                <a href="#kuis" class="btn btn-outline">
+                    <i class="fas fa-question-circle"></i>
+                    Tes Pengetahuan
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down" style="color: white; font-size: 2rem; opacity: 0.7;"></i>
+        </div>
+    </section>
+
+    <section class="section" id="tujuan">
+        <div class="section-header fade-in">
+            <h2>Tujuan Pembelajaran</h2>
+            <div class="divider"></div>
+            <p>Setelah kegiatan perkuliahan ini, mahasiswa dapat:</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card fade-in">
+                <div class="card-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <h3>Hak dan Kepemilikan</h3>
+                <p>Memahami pengertian hak dan kepemilikan dalam perspektif Islam, termasuk hak terhadap harta dan bukan harta.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <h3>Konsep Harta</h3>
+                <p>Memahami tentang harta (al-mal) dalam bahasa Arab dan istilah, serta sikap positif terhadap harta.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Prinsip-prinsip Akad</h3>
+                <p>Memahami syarat, rukun, dan macam-macam akad/transaksi dalam ekonomi Islam.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Ekonomi Modern</h3>
+                <p>Memahami problematika ekonomi Islam era modern, termasuk transaksi perbankan, asuransi, dan pasar modal syariah.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="materi" style="background: var(--white);">
+        <div class="section-header fade-in">
+            <h2>Materi Pokok</h2>
+            <div class="divider"></div>
+            <p>Pelajari materi pengelolaan harta secara mendalam</p>
+        </div>
+
+        <div class="accordion-container">
+            <div class="accordion-item active">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><i class="fas fa-book" style="margin-right: 10px; color: var(--gold);"></i>A. Pendahuluan</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="accordion-body">
+                    <p>Kehidupan manusia tidak akan bisa dipisahkan dengan persoalan harta. Manusia berusaha mendapatkan harta, mengelola, dan membelanjakannya. Ini merupakan inti dari persoalan ekonomi. Oleh karena itulah, masalah ekonomi merupakan salah satu masalah penting yang menjadi perhatian Islam.</p>
+                    <p>Umat Islam dituntut menggunakan cara yang halal dalam upaya mendapatkan harta yang halal. Lalu setelah harta itu didapatkan, mereka dituntut untuk mengelola harta tersebut dengan cara yang dibenarkan oleh agama. Kemudian mereka dituntut mendistribusikan harta tersebut kepada sesuatu yang dibenarkan oleh agama.</p>
+                    <div class="verse-box">
+                        <div class="arabic-text">لِلَّهِ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ وَإِن تُبْدُوا مَا فِي أَنفُسِكُمْ أَوْ تُخْفُوهُ يُحَاسِبْكُم بِهِ اللَّهُ</div>
+                        <div class="translation">"Kepunyaan Allah-lah segala apa yang ada di langit dan apa yang ada di bumi..." (Qs. Al Baqarah/2 : 284)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><i class="fas fa-gavel" style="margin-right: 10px; color: var(--gold);"></i>B. Penghormatan terhadap Hak dan Kepemilikan</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="accordion-body">
+                    <p>Hak yang dimiliki manusia pada dasarnya merupakan kewajiban seseorang kepada yang lain. Kewajiban dan hak kedua-duanya diakui dalam Islam. Menurut istilah hak adalah suatu kekhususan yang dengannya Syara menetapkan kewenangan.</p>
+
+                    <h4 style="color: var(--primary-green); margin: 1.5rem 0 1rem;">Jenis-jenis Hak:</h4>
+                    <ul>
+                        <li><strong>Hak terhadap harta:</strong> Hak yang berpautan dengan harta, seperti hak seseorang terhadap suatu benda yang dimilikinya (memakai, meminjamkan, menyewakan, menjual, atau memberikan).</li>
+                        <li><strong>Hak terhadap bukan harta:</strong> Seperti hak perwalian terhadap seseorang (ayah terhadap anak, kakek terhadap cucu).</li>
+                    </ul>
+
+                    <h4 style="color: var(--primary-green); margin: 1.5rem 0 1rem;">Kepemilikan dalam Islam:</h4>
+                    <p>Kepemilikan adalah kekhususan seorang pemilik terhadap sesuatu untuk dimanfaatkan selama tidak ada larangan syari. Secara umum dibagi tiga:</p>
+                    <ul>
+                        <li><strong>1. Kepemilikan Individu/Pribadi:</strong> Islam membolehkan individu menguasai dan memiliki harta benda yang diperoleh secara halal.</li>
+                        <li><strong>2. Kepemilikan Umum/Masyarakat:</strong> Harta dan kekayaan milik masyarakat yang memberikan pemilikan atau pemanfaatan kepada warganya berdasarkan kepentingan umum.</li>
+                        <li><strong>3. Kepemilikan Negara:</strong> Hak milik negara pada dasarnya adalah hak milik umum yang dikelola oleh pemerintah untuk kepentingan publik.</li>
+                    </ul>
+
+                    <h4 style="color: var(--primary-green); margin: 1.5rem 0 1rem;">Cara Memperoleh Kepemilikan:</h4>
+                    <ul>
+                        <li><em>Ihrazul mubahat</em> - Penguasaan terhadap benda yang boleh dan belum dimiliki siapapun</li>
+                        <li>Transaksi jual beli</li>
+                        <li>Warisan</li>
+                        <li><em>Tawallud min mamluk</em> - Sesuatu yang berasal dari sesuatu yang dimiliki</li>
+                        <li>Pemberian negara kepada rakyatnya</li>
+                        <li>Harta yang diperoleh tanpa mengeluarkan harta atau tenaga (hibah, mahar, barang temuan, santunan)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><i class="fas fa-heart" style="margin-right: 10px; color: var(--gold);"></i>C. Sikap Positif Terhadap Harta</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="accordion-body">
+                    <p>Harta dalam bahasa Arab disebut <em>al-mal</em> yang berarti condong, cenderung, dan miring. Menurut istilah adalah segala sesuatu yang memiliki nilai. Segala apa pun yang dipandang memiliki nilai termasuk harta, dan sebaliknya yang tidak bernilai tidak termasuk harta.</p>
+
+                    <div class="verse-box">
+                        <div class="arabic-text">كُلُوا وَاشْرَبُوا هَنِيئًا بِمَا كُنتُمْ تَعْمَلُونَ</div>
+                        <div class="translation">"Makan dan minumlah dengan enak sebagai Balasan dari apa yang telah kamu kerjakan" (Qs. Al Thur/52 : 19)</div>
+                    </div>
+
+                    <h4 style="color: var(--primary-green); margin: 1.5rem 0 1rem;">Etika Membelanjakan Harta:</h4>
+
+                    <p><strong>a. Menggunakan Harta Secukupnya</strong><br>
+                    Allah memberi keleluasaan kepada manusia untuk menggunakan harta milik mereka sesuai kehendaknya, namun tidak berlebihan.</p>
+
+                    <p><strong>b. Tidak berbuat Mubazir</strong><br>
+                    Islam mengajarkan untuk bersifat sederhana. Harta yang digunakan akan dipertanggungjawabkan di hari perhitungan.</p>
+                    <div class="verse-box">
+                        <div class="arabic-text">إِنَّ الْمُبَذِّرِينَ كَانُوا إِخْوَانَ الشَّيَاطِينِ</div>
+                        <div class="translation">"Sesungguhnya pemboros-pemboros itu adalah saudara-saudara syaitan..." (Qs. Al Isra/17 : 27)</div>
+                    </div>
+
+                    <p><strong>c. Tidak menghambur-hamburkan harta (boros)</strong><br>
+                    Sikap boros adalah merusak harta, meremehkannya, atau kurang merawatnya sehingga rusak dan binasa.</p>
+
+                    <p><strong>d. Kewajiban Membelanjakan Harta</strong><br>
+                    Setelah memperoleh harta dengan cara halal, ada kewajiban untuk membelanjakannya sesuai kaidah Islam.</p>
+                    <div class="verse-box">
+                        <div class="arabic-text">الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنفِقُونَ</div>
+                        <div class="translation">"(Yaitu) mereka yang beriman kepada yang gaib, yang mendirikan sholat dan menafkahkan sebagian rizkinya..." (Qs. Al Baqarah/2 : 3)</div>
+                    </div>
+
+                    <p><strong>e. Membelanjakan Harta untuk Kebaikan</strong><br>
+                    Islam menganjurkan agar harta dikeluarkan dengan tujuan yang baik dan bermanfaat bagi manusia.</p>
+
+                    <p><strong>f. Menghindari Pembelanjaan untuk Barang Mewah</strong><br>
+                    Bergaya hidup mewah tidak baik dan menjadi tindakan preventif yang diharamkan.</p>
+
+                    <p><strong>g. Menghindari Pembelanjaan yang Tidak Disyariatkan</strong></p>
+
+                    <p><strong>h. Bersikap Tengah-tengah dalam Pembelanjaan</strong><br>
+                    Islam mengajarkan sikap pertengahan - tidak berlebihan dan tidak pula kikir.</p>
+                    <div class="verse-box">
+                        <div class="arabic-text">وَالَّذِينَ إِذَا أَنفَقُوا لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا</div>
+                        <div class="translation">"Dan orang-orang yang apabila membelanjakan (harta), mereka tidak berlebihan-lebihan, dan tidak (pula) kikir..." (Qs. Al Furqan/25 : 67)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="akad">
+        <div class="section-header fade-in">
+            <h2>Prinsip-prinsip Akad</h2>
+            <div class="divider"></div>
+            <p>Memahami kontrak dan transaksi dalam ekonomi Islam</p>
+        </div>
+
+        <div class="tabs-container fade-in">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="switchTab(this, 'tab1')">Pengertian Akad</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tab2')">Syarat & Rukun</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tab3')">Macam-macam</button>
+                <button class="tab-btn" onclick="switchTab(this, 'tab4')">Keabsahan</button>
+            </div>
+
+            <div id="tab1" class="tab-content active">
+                <h3 style="color: var(--primary-green); margin-bottom: 1rem; font-family: 'Amiri', serif;">Pengertian dan Pembentukan Akad</h3>
+                <p>Kata <em>akad</em> berasal dari kata <em>al-aqd</em> berarti mengikat, menyambung, atau menghubungkan. Sedangkan akad menurut istilah adalah pertemuan antara <em>ijab</em> yang muncul dari satu pihak dengan <em>qabul</em> dari pihak lain yang menimbulkan akibat hukum pada objek akad.</p>
+                <div class="verse-box" style="margin-top: 1.5rem;">
+                    <p style="font-style: italic; color: var(--text-light);"><strong>Contoh:</strong> Seorang pembeli berkata: "Saya beli sepeda ini seharga lima ratus ribu rupiah" (<em>ijab</em>), lalu penjual berkata: "Saya jual sepeda ini seharga lima ratus ribu rupiah" (<em>qabul</em>), maka terjadi jual beli dan berakibat objek akad berupa sepeda berpindah kepada pembeli dan uang berpindah kepada penjual.</p>
+                </div>
+            </div>
+
+            <div id="tab2" class="tab-content">
+                <h3 style="color: var(--primary-green); margin-bottom: 1rem; font-family: 'Amiri', serif;">Syarat dan Rukun Akad</h3>
+                <p><strong>Syarat Akad:</strong></p>
+                <ul style="margin-bottom: 1.5rem;">
+                    <li>Tamyiz (membedakan)</li>
+                    <li>Ada dua pihak</li>
+                    <li>Persesuaian antara ijab dan qabul (kesepakatan)</li>
+                    <li>Kesatuan majelis akad</li>
+                    <li>Objek akad dapat diserahkan</li>
+                    <li>Objek akad tertentu atau dapat ditentukan</li>
+                    <li>Objek akad dapat ditransaksikan (berupa benda bernilai dan dimiliki)</li>
+                    <li>Tujuan akad tidak bertentangan dengan syara</li>
+                </ul>
+                <p><strong>Rukun Akad:</strong></p>
+                <ul>
+                    <li><strong>Aqid</strong> - Orang yang berakad (harus balig, berakal, tidak mengandung unsure penipuan)</li>
+                    <li><strong>Mauqud alaih</strong> - Sesuatu yang diaqadkan</li>
+                    <li><strong>Shigat aqad</strong> - Ijab dan qabul</li>
+                    <li><strong>Dua pihak</strong> atau lebih yang saling terkaitan dengan akad</li>
+                    <li><strong>Sesuatu yang diikat</strong> dengan akad (barang yang dijual, disewakan, dll)</li>
+                </ul>
+            </div>
+
+            <div id="tab3" class="tab-content">
+                <h3 style="color: var(--primary-green); margin-bottom: 1rem; font-family: 'Amiri', serif;">Macam-macam Akad/Transaksi</h3>
+
+                <p><strong>A. Akad menurut tujuannya:</strong></p>
+                <ul style="margin-bottom: 1.5rem;">
+                    <li><strong>Akad Tabarru</strong> - Akad nirlaba (nonprofit transaction) untuk menolong dan murni semata-mata karena mengharapkan ridha Allah SWT. Termasuk: hibah, wakaf, wasiat, ibra, wakalah, kafalah, hawalah, rahn, dan qirad.</li>
+                    <li><strong>Akad Tijari</strong> - Akad yang dimaksudkan untuk mencari dan mendapatkan keuntungan (profit transaction). Termasuk: Murabahah, Salam, Istishna, Ijarah Muntahiyah bittamlik, mudharabah, dan Musyaraqah.</li>
+                </ul>
+
+                <p><strong>B. Akad menurut keabsahannya:</strong></p>
+                <ul>
+                    <li><strong>Akad Sahih (Valid Contract)</strong> - Memenuhi semua rukun dan syaratnya</li>
+                    <li><strong>Akad Fasid (Voidable Contract)</strong> - Semua rukun terpenuhi namun ada syarat yang tidak terpenuhi</li>
+                    <li><strong>Akad Bathil (Void Contract)</strong> - Salah satu rukunnya tidak terpenuhi</li>
+                </ul>
+            </div>
+
+            <div id="tab4" class="tab-content">
+                <h3 style="color: var(--primary-green); margin-bottom: 1rem; font-family: 'Amiri', serif;">Persyaratan Objek Akad</h3>
+                <p>Agar akad dianggap sah, objek akad harus memenuhi persyaratan:</p>
+                <ul>
+                    <li>Barang tersebut suci atau meskipun terkena najis bisa dibersihkan</li>
+                    <li>Barang tersebut harus bisa digunakan dengan cara disyariatkan</li>
+                    <li>Komoditi harus bisa diserah terima</li>
+                    <li>Barang yang dijual harus merupakan milik sempurna dari yang melakukan penjualan</li>
+                    <li>Harus diketahui wujudnya</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="ekonomi" style="background: var(--white);">
+        <div class="section-header fade-in">
+            <h2>Ekonomi Islam di Era Modern</h2>
+            <div class="divider"></div>
+            <p>Sistem dan transaksi ekonomi Islam kontemporer</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>Sistem Ekonomi Islam</h4>
+                    <p>Sekumpulan dasar-dasar umum ekonomi yang disimpulkan dari Alquran dan Sunnah. Memiliki prinsip:</p>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                        <li>Sumber daya sebagai pemberian/titipan Allah</li>
+                        <li>Pemilikan pribadi dalam batas-batas tertentu</li>
+                        <li>Kekuatan penggerak utama adalah kerja sama</li>
+                        <li>Menolak akumulasi kekayaan oleh segelintir orang</li>
+                        <li>Melarang riba dalam segala bentuk</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>Transaksi Perbankan Syariah</h4>
+                    <p>Bank syariah menggunakan prinsip:</p>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                        <li><strong>Fee-based income</strong> - Imbalan berupa jasa</li>
+                        <li><strong>Mark-up / Profit margin</strong> - Keuntungan dari margin</li>
+                        <li><strong>Loss and profit sharing</strong> - Bagi hasil</li>
+                    </ul>
+                    <p style="margin-top: 0.5rem;">Tidak menggunakan sistem bunga (riba) seperti bank konvensional.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>Transaksi Asuransi Syariah (Takaful)</h4>
+                    <p>Berdasarkan prinsip <em>taawun</em> (saling menolong) dan <em>tabarru</em> (donasi):</p>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                        <li>Risk sharing - pembagian risiko bersama</li>
+                        <li>Cooperation, protection, mutual responsibility</li>
+                        <li>Dana milik peserta, perusahaan sebagai pemegang amanah</li>
+                        <li>Menggunakan akad wakalah, mudharabah, dan taawun</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>Transaksi Pasar Modal Syariah</h4>
+                    <p>Perkembangan di Indonesia:</p>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.2rem;">
+                        <li>Reksadana syariah dan Jakarta Islamic Index (JII)</li>
+                        <li>Obligasi Syariah efektif mulai 30 Oktober 2002</li>
+                        <li>Pasar Modal Syariah diresmikan 14 Maret 2003</li>
+                        <li>Sama dengan pasar modal konvensional namun dengan peraturan syariah</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3 class="counter" data-target="3">0</h3>
+                <p>Jenis Kepemilikan</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="8">0</h3>
+                <p>Syarat Akad</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="5">0</h3>
+                <p>Rukun Akad</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="4">0</h3>
+                <p>Model Transaksi Modern</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="kuis">
+        <div class="section-header fade-in">
+            <h2>Kuis Interaktif</h2>
+            <div class="divider"></div>
+            <p>Uji pemahaman Anda tentang materi pengelolaan harta</p>
+        </div>
+
+        <div class="quiz-container fade-in">
+            <div id="quiz-content">
+                <div class="quiz-question" id="question">1. Apa arti kata "al-mal" dalam bahasa Arab?</div>
+                <div class="quiz-options" id="options">
+                    <button class="quiz-option" onclick="checkAnswer(this, false)">a. Barang berharga</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, true)">b. Condong, cenderung, dan miring</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, false)">c. Harta yang halal</button>
+                    <button class="quiz-option" onclick="checkAnswer(this, false)">d. Kepemilikan pribadi</button>
+                </div>
+                <div style="margin-top: 1.5rem; text-align: center;">
+                    <span id="question-number">Soal 1 dari 5</span>
+                </div>
+            </div>
+            <div class="quiz-result" id="quiz-result">
+                <h3 style="color: var(--primary-green); font-family: 'Amiri', serif; margin-bottom: 1rem;">Hasil Kuis</h3>
+                <p id="result-text"></p>
+                <button class="btn btn-primary" onclick="resetQuiz()" style="margin-top: 1.5rem;">
+                    <i class="fas fa-redo"></i> Coba Lagi
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="text-align: center;">
+        <button class="btn btn-primary" onclick="openModal()" style="font-size: 1.1rem; padding: 1.2rem 3rem;">
+            <i class="fas fa-list-alt"></i>
+            Lihat Rangkuman Materi
+        </button>
+    </section>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3>Rangkuman Materi</h3>
+            <ol style="padding-left: 1.5rem; color: var(--text-light);">
+                <li style="margin-bottom: 1rem;">Dalam hubungan kemanusiaan, manusia diberi titipan oleh Allah SWT untuk memiliki sesuatu. Kepemilikan dalam Islam dibagi tiga: individu, umum (masyarakat), dan negara.</li>
+                <li style="margin-bottom: 1rem;">Harta dalam bahasa Arab disebut <em>al-mal</em> yang berarti condong, cenderung, dan miring. Menurut istilah adalah segala sesuatu yang memiliki nilai.</li>
+                <li style="margin-bottom: 1rem;">Kata <em>akad</em> berasal dari <em>al-aqd</em> berarti mengikat. Akad menurut istilah adalah pertemuan antara <em>ijab</em> dan <em>qabul</em> yang menimbulkan akibat hukum.</li>
+                <li style="margin-bottom: 1rem;">Sistem ekonomi Islam adalah sekumpulan dasar-dasar umum ekonomi yang disimpulkan dari Alquran dan Sunnah.</li>
+                <li>Di era modern, transaksi berbasis online melahirkan bisnis keuangan syariah: perbankan, asuransi (takaful), gadai, dan pasar modal syariah.</li>
+            </ol>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="arabic-footer">وَأَحْسِنُوا ۛ إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ</div>
+            <h3>Dan berbuat baiklah, sesungguhnya Allah menyukai orang-orang yang berbuat baik</h3>
+            <p style="opacity: 0.8; margin-bottom: 2rem;">Qs. Al-Baqarah 2:195</p>
+
+            <div class="social-links">
+                <a href="#"><i class="fas fa-envelope"></i></a>
+                <a href="#"><i class="fas fa-book"></i></a>
+                <a href="#"><i class="fas fa-graduation-cap"></i></a>
+                <a href="#"><i class="fas fa-mosque"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> Pendidikan Agama Islam - Pengelolaan dan Pemanfaatan Harta</p>
+        </div>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+
+            const navbar = document.getElementById('navbar');
+            if (winScroll > 50) {
+                navbar.style.background = 'rgba(13, 59, 37, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(26, 95, 60, 0.95)';
+            }
+        };
+
+        // Accordion
+        function toggleAccordion(element) {
+            const item = element.parentElement;
+            const allItems = document.querySelectorAll('.accordion-item');
+
+            allItems.forEach(acc => {
+                if (acc !== item) acc.classList.remove('active');
+            });
+
+            item.classList.toggle('active');
+        }
+
+        // Tabs
+        function switchTab(btn, tabId) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Modal
+        function openModal() {
+            document.getElementById('modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Quiz
+        const questions = [
+            {
+                q: "1. Apa arti kata al-mal dalam bahasa Arab?",
+                options: [
+                    { text: "a. Barang berharga", correct: false },
+                    { text: "b. Condong, cenderung, dan miring", correct: true },
+                    { text: "c. Harta yang halal", correct: false },
+                    { text: "d. Kepemilikan pribadi", correct: false }
+                ]
+            },
+            {
+                q: "2. Berapa jenis kepemilikan dalam Islam?",
+                options: [
+                    { text: "a. 2 jenis", correct: false },
+                    { text: "b. 3 jenis", correct: true },
+                    { text: "c. 4 jenis", correct: false },
+                    { text: "d. 5 jenis", correct: false }
+                ]
+            },
+            {
+                q: "3. Apa yang dimaksud dengan Akad Tijari?",
+                options: [
+                    { text: "a. Akad nirlaba", correct: false },
+                    { text: "b. Akad untuk kebaikan", correct: false },
+                    { text: "c. Akad untuk mencari keuntungan", correct: true },
+                    { text: "d. Akad hibah", correct: false }
+                ]
+            },
+            {
+                q: "4. Prinsip dasar asuransi syariah adalah?",
+                options: [
+                    { text: "a. Risk transfer", correct: false },
+                    { text: "b. Risk retention", correct: false },
+                    { text: "c. Risk sharing", correct: true },
+                    { text: "d. Risk avoidance", correct: false }
+                ]
+            },
+            {
+                q: "5. Surat Al-Furqan ayat 67 mengajarkan?",
+                options: [
+                    { text: "a. Berlebihan dalam membelanjakan", correct: false },
+                    { text: "b. Kikir dalam membelanjakan", correct: false },
+                    { text: "c. Tengah-tengah dalam membelanjakan", correct: true },
+                    { text: "d. Tidak membelanjakan harta", correct: false }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function checkAnswer(btn, isCorrect) {
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.disabled = true);
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                score++;
+            } else {
+                btn.classList.add('wrong');
+                options.forEach(opt => {
+                    const onclickStr = opt.getAttribute('onclick') || '';
+                    if (onclickStr.includes('true')) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    loadQuestion();
+                } else {
+                    showResult();
+                }
+            }, 1500);
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question').textContent = q.q;
+            document.getElementById('question-number').textContent = "Soal " + (currentQuestion + 1) + " dari " + questions.length;
+
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.textContent = opt.text;
+                btn.onclick = function() { checkAnswer(this, opt.correct); };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function showResult() {
+            document.getElementById('quiz-content').style.display = 'none';
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.add('show');
+
+            let message = '';
+            if (score === 5) message = 'Sempurna! Anda menguasai materi dengan sangat baik!';
+            else if (score >= 3) message = "Bagus! Anda menjawab " + score + " dari 5 soal dengan benar.";
+            else message = "Anda menjawab " + score + " dari 5 soal dengan benar. Silakan pelajari kembali materinya.";
+
+            document.getElementById('result-text').textContent = message;
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz-content').style.display = 'block';
+            document.getElementById('quiz-result').classList.remove('show');
+            loadQuestion();
+        }
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(animateCounters, 20);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        };
+
+        // Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if (entry.target.closest('.stats-section')) {
+                        animateCounters();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.background = 'var(--dark-green)';
+                navLinks.style.padding = '1rem';
+            }
+        }
+    </script>
+</body>
+</html>
